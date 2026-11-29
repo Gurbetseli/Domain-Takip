@@ -5,8 +5,8 @@ PHP 8.2 ve üzeri sürümler için hazırlanmış; domain, hosting ve müşteri 
 ## Önemli kaynak ve lisans bilgisi
 
 Bu proje sıfırdan yazılmış değildir. Temel aldığı **BD Domain ve Hosting Takip Sistemi**, BatuhanCLSKN tarafından R10’da ücretsiz olarak paylaşılmıştır. Bu depodaki çalışma, söz konusu script üzerinde yapılan düzenleme ve geliştirmeleri içerir.
-
-Özgün paylaşımda lisans ve değiştirilmiş sürümü yeniden dağıtma koşulları açıkça belirtilmediğinden, bu depoya MIT veya başka bir genel kullanım lisansı eklenmemiştir. Ücretsiz indirme, tek başına yeniden dağıtım ya da başka bir lisans verme izni anlamına gelmez. Dağıtım koşulları için [BatuhanCLSKN’in R10 paylaşımını](https://www.r10.net/ucretsiz-scriptler/4541039-ucretsiz-gelismis-bd-domain-ve-hosting-takip-sistemi-v2-borc-takip-ve-hatirlatma-ozelligi.html) ve hak sahibinin şartlarını kontrol edin.
+Scripti kendi kullanımım için kullanırken bazı bölümlerinde düzenlemeler ve geliştirmeler yaptım. Ortaya çıkan bu sürümü de ücretsiz olarak paylaşıyorum. Yazılımın ilk sürümünü hazırlayıp toplulukla paylaşan Batuhan Bey’e teşekkür ederim.
+[BatuhanCLSKN’in R10 paylaşımını](https://www.r10.net/ucretsiz-scriptler/4541039-ucretsiz-gelismis-bd-domain-ve-hosting-takip-sistemi-v2-borc-takip-ve-hatirlatma-ozelligi.html)
 
 İlk sürümü hazırlayıp ücretsiz paylaşan Batuhan Bey’e teşekkür ederim. [BatuhanCLSKN’in R10 profili](https://www.r10.net/profil/102836-batuhanclskn.html)
 
