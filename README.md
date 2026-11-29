@@ -1,3 +1,12 @@
+## Önemli Bilgilendirme
+
+Bu yazılımı sıfırdan ben geliştirmedim. Temel aldığı script, R10 platformunda BatuhanCLSKN tarafından ücretsiz olarak paylaşılmıştır.
+Scripti kendi kullanımım için kullanırken bazı bölümlerinde düzenlemeler ve geliştirmeler yaptım. Ortaya çıkan bu sürümü de ücretsiz olarak paylaşıyorum. Yazılımın ilk sürümünü hazırlayıp toplulukla paylaşan Batuhan Bey’e teşekkür ederim.
+
+[BatuhanCLSKN’in R10 profili](https://www.r10.net/profil/102836-batuhanclskn.html)
+
+
+
 # Gurbetseli Domain Takip / Domain & Hosting Tracker
 
 **Türkçe:** PHP 8.2+ ile hazırlanmış, çok kullanıcılı domain, hosting ve borç takip uygulaması. SMTP ve kullanıcıya özel Telegram uyarıları, yönetici duyuruları ve teknik destek alanı içerir.
