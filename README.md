@@ -2,7 +2,7 @@
 <img width="1024" height="750" alt="domain2" src="https://github.com/user-attachments/assets/b61b8214-7b50-4fc0-a827-3ec99bdbee20" />
 
 
-Demo: [[[Domain Takip]([https://tasarimlarim.site/domain/](https://tasarimlarim.site/domain/))]](https://tasarimlarim.site/domain/)
+Demo: [Domian Takip](https://tasarimlarim.site/domain/)
 
 # Domain Takip
 
