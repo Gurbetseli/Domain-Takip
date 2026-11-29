@@ -1,0 +1,19 @@
+# Local/deployment configuration and secrets
+Domain/config/database.php
+Domain/.env
+Domain/.env.*
+!.env.example
+
+# Live database exports and historical migration dumps may contain personal data or credentials
+/domaintakip.sql
+/Gurbetseli-Domain-Takip.sql
+/Domain/migrations/Komple-1.sql
+/.github-release/
+
+# Runtime and editor files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

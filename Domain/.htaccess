@@ -1,0 +1,25 @@
+# Apache 2.4+ / PHP-FPM uyumlu temel kurallar.
+# php_value satırları özellikle kullanılmıyor: PHP-FPM/CGI kurulumlarında HTTP 500 oluşturabilir.
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Yedek, yapılandırma ve gizli dosyalara web üzerinden erişimi engelle.
+<IfModule mod_authz_core.c>
+    <FilesMatch "(^\.|\.(sql|log|lock|bak|old|env)$|^(database|session)\.php$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# config dizinindeki PHP yapılandırma dosyalarını doğrudan erişime kapat.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^config(?:/|$) - [F,END,NC]
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddDefaultCharset UTF-8
+</IfModule>

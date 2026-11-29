@@ -1,0 +1,42 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../config/database.php'; require_once __DIR__.'/../includes/functions.php'; checkOwner();
+$ownerId=currentUserId(); $message=''; $error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ verifyCsrfToken(); $action=(string)($_POST['action']??''); $memberId=(int)($_POST['member_id']??0);
+ try{
+  if($action==='create'){
+   $username=trim((string)($_POST['username']??'')); $email=trim((string)($_POST['email']??'')); $password=(string)($_POST['password']??'');
+   if(!preg_match('/^[\p{L}\p{N}_.-]{3,50}$/u',$username)||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($password)<12) throw new InvalidArgumentException('Kullanıcı adı, e-posta veya en az 12 karakterlik şifre hatalı.');
+   $db->prepare("INSERT INTO admin_users (username,email,password,account_role,parent_admin_id) VALUES (?,?,?,'member',?)")->execute([$username,$email,password_hash($password,PASSWORD_DEFAULT),$ownerId]); $message='Alt kullanıcı oluşturuldu.';
+  } elseif($action==='update'){
+   $username=trim((string)($_POST['username']??'')); $email=trim((string)($_POST['email']??'')); $newPassword=(string)($_POST['password']??'');
+   if(!preg_match('/^[\p{L}\p{N}_.-]{3,50}$/u',$username)||!filter_var($email,FILTER_VALIDATE_EMAIL)||($newPassword!==''&&strlen($newPassword)<12)) throw new InvalidArgumentException('Bilgileri kontrol edin. Yeni şifre en az 12 karakter olmalıdır.');
+   $sql='UPDATE admin_users SET username=?,email=?'; $params=[$username,$email]; if($newPassword!==''){$sql.=',password=?';$params[]=password_hash($newPassword,PASSWORD_DEFAULT);} $sql.=" WHERE id=? AND parent_admin_id=? AND account_role='member'"; array_push($params,$memberId,$ownerId); $db->prepare($sql)->execute($params); $message='Kullanıcı bilgileri güncellendi.';
+  } elseif($action==='toggle'){
+   $db->prepare("UPDATE admin_users SET is_active=IF(is_active=1,0,1) WHERE id=? AND parent_admin_id=? AND account_role='member'")->execute([$memberId,$ownerId]); $message='Üyelik durumu güncellendi.';
+  } elseif($action==='delete'){
+   $db->beginTransaction();
+   $stmt=$db->prepare("SELECT id FROM admin_users WHERE id=? AND parent_admin_id=? AND account_role='member' FOR UPDATE"); $stmt->execute([$memberId,$ownerId]);
+   if(!$stmt->fetchColumn()) throw new RuntimeException('Alt kullanıcı bulunamadı.');
+   foreach(['domains','hostings','simple_debts'] as $table){$db->prepare("DELETE FROM {$table} WHERE owner_user_id=?")->execute([$memberId]);}
+   $db->prepare('DELETE FROM telegram_user_settings WHERE user_id=?')->execute([$memberId]);
+   $db->prepare('DELETE FROM user_announcements WHERE target_user_id=?')->execute([$memberId]);
+   $db->prepare('DELETE m FROM support_messages m JOIN support_threads t ON t.id=m.thread_id WHERE t.user_id=?')->execute([$memberId]);
+   $db->prepare('DELETE FROM support_threads WHERE user_id=?')->execute([$memberId]);
+   $db->prepare("DELETE FROM admin_users WHERE id=? AND parent_admin_id=? AND account_role='member'")->execute([$memberId,$ownerId]); $db->commit(); $message='Kullanıcı ve ona ait takip kayıtları silindi.';
+  }
+ }catch(Throwable $e){if($db->inTransaction())$db->rollBack(); if($e instanceof InvalidArgumentException||$e instanceof RuntimeException)$error=$e->getMessage(); else{error_log('Member management failed: '.$e->getMessage());$error=$e instanceof PDOException&&$e->getCode()==='23000'?'Kullanıcı adı veya e-posta başka hesapta kayıtlı.':'İşlem tamamlanamadı.';}}
+}
+$stmt=$db->prepare("SELECT id,username,email,is_active,created_at FROM admin_users WHERE account_role='member' AND parent_admin_id=? ORDER BY created_at DESC");$stmt->execute([$ownerId]);$members=$stmt->fetchAll();
+$domainsByUser=[];$hostingsByUser=[];
+if($members){$ids=array_map(static fn($m)=>(int)$m['id'],$members);$marks=implode(',',array_fill(0,count($ids),'?'));$q=$db->prepare("SELECT owner_user_id,domain_name,expiry_date FROM domains WHERE owner_user_id IN ($marks) ORDER BY expiry_date");$q->execute($ids);foreach($q->fetchAll() as $row)$domainsByUser[$row['owner_user_id']][]=$row;$q=$db->prepare("SELECT owner_user_id,hosting_name,customer_name,expiry_date FROM hostings WHERE owner_user_id IN ($marks) ORDER BY expiry_date");$q->execute($ids);foreach($q->fetchAll() as $row)$hostingsByUser[$row['owner_user_id']][]=$row;}
+function h(string $s):string{return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
+?>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alt Kullanıcılar</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></head><body><?php require __DIR__.'/_admin-header.php'; ?><main class="main-content"><div class="container"><section class="domain-panel"><div class="panel-header"><h1 class="panel-title"><i class="fas fa-users"></i> Alt Kullanıcılar</h1></div><div style="padding:1.5rem">
+<?php if($message):?><div class="alert alert-success"><?=h($message)?></div><?php endif;?><?php if($error):?><div class="alert alert-danger"><?=h($error)?></div><?php endif;?>
+<details class="member-create"><summary class="btn btn-primary">Yeni alt kullanıcı ekle</summary><form method="post" style="padding:1rem;display:grid;gap:.75rem"><input type="hidden" name="csrf_token" value="<?=h(csrfToken())?>"><input type="hidden" name="action" value="create"><input class="form-control" name="username" placeholder="Kullanıcı adı" minlength="3" maxlength="50" required><input class="form-control" name="email" type="email" placeholder="E-posta" required><input class="form-control" name="password" type="password" placeholder="Geçici şifre (en az 12 karakter)" minlength="12" required><button class="btn btn-primary">Oluştur</button></form></details>
+<?php foreach($members as $m):$id=(int)$m['id'];?><details class="domain-panel" style="margin:1rem 0;padding:1rem"><summary><strong><?=h($m['username'])?></strong> · <?=h($m['email'])?> · <span><?= $m['is_active']?'Aktif':'Pasif' ?></span> · <?=count($domainsByUser[$id]??[])?> domain · <?=count($hostingsByUser[$id]??[])?> hosting</summary>
+<form method="post" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem;margin:1rem 0"><input type="hidden" name="csrf_token" value="<?=h(csrfToken())?>"><input type="hidden" name="action" value="update"><input type="hidden" name="member_id" value="<?=$id?>"><input class="form-control" name="username" value="<?=h($m['username'])?>" required><input class="form-control" name="email" type="email" value="<?=h($m['email'])?>" required><input class="form-control" name="password" type="password" minlength="12" placeholder="Şifre değiştir (isteğe bağlı)"><button class="btn btn-primary">Bilgileri güncelle</button></form>
+<div><strong>Domainler</strong><?php if(empty($domainsByUser[$id])):?> <span class="text-muted">Kayıt yok</span><?php else:?><ul><?php foreach($domainsByUser[$id] as $d):?><li><?=h($d['domain_name'])?> — <?=h(date('d.m.Y',strtotime($d['expiry_date'])))?></li><?php endforeach;?></ul><?php endif;?></div><div><strong>Hostingler</strong><?php if(empty($hostingsByUser[$id])):?> <span class="text-muted">Kayıt yok</span><?php else:?><ul><?php foreach($hostingsByUser[$id] as $d):?><li><?=h($d['hosting_name'])?> (<?=h($d['customer_name'])?>) — <?=h(date('d.m.Y',strtotime($d['expiry_date'])))?></li><?php endforeach;?></ul><?php endif;?></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap"><form method="post"><input type="hidden" name="csrf_token" value="<?=h(csrfToken())?>"><input type="hidden" name="member_id" value="<?=$id?>"><input type="hidden" name="action" value="toggle"><button class="btn btn-secondary"><?=$m['is_active']?'Pasifleştir':'Etkinleştir'?></button></form><form method="post" onsubmit="return confirm('Kullanıcı ve ona ait domain, hosting ve borç kayıtları silinecek. Devam edilsin mi?')"><input type="hidden" name="csrf_token" value="<?=h(csrfToken())?>"><input type="hidden" name="member_id" value="<?=$id?>"><input type="hidden" name="action" value="delete"><button class="btn btn-danger">Kullanıcıyı sil</button></form><a class="btn btn-secondary" href="announcements.php?user=<?=$id?>">Bu kullanıcıya duyuru</a></div></details><?php endforeach;?></div></section></div></main><?php require __DIR__.'/../includes/site-footer.php';?><script src="../assets/js/theme.js" defer></script></body></html>
