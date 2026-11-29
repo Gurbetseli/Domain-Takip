@@ -8,6 +8,8 @@ Bu proje sıfırdan yazılmış değildir. Temel aldığı **BD Domain ve Hostin
 
 Özgün paylaşımda lisans ve değiştirilmiş sürümü yeniden dağıtma koşulları açıkça belirtilmediğinden, bu depoya MIT veya başka bir genel kullanım lisansı eklenmemiştir. Ücretsiz indirme, tek başına yeniden dağıtım ya da başka bir lisans verme izni anlamına gelmez. Dağıtım koşulları için [BatuhanCLSKN’in R10 paylaşımını](https://www.r10.net/ucretsiz-scriptler/4541039-ucretsiz-gelismis-bd-domain-ve-hosting-takip-sistemi-v2-borc-takip-ve-hatirlatma-ozelligi.html) ve hak sahibinin şartlarını kontrol edin.
 
+İlk sürümü hazırlayıp ücretsiz paylaşan Batuhan Bey’e teşekkür ederim. [BatuhanCLSKN’in R10 profili](https://www.r10.net/profil/102836-batuhanclskn.html)
+
 ## Ana özellikler
 
 - Domain kaydı, bitiş tarihi, kalan süre ve durum takibi.
