@@ -1,4 +1,10 @@
-# Gurbetseli Domain Takip
+<img width="1686" height="897" alt="domain1" src="https://github.com/user-attachments/assets/40f3e521-1c91-4036-9fa8-e21b49966385" />
+<img width="1566" height="832" alt="domain2" src="https://github.com/user-attachments/assets/b61b8214-7b50-4fc0-a827-3ec99bdbee20" />
+
+
+
+
+# Domain Takip
 
 PHP 8.2 ve üzeri sürümler için hazırlanmış; domain, hosting ve müşteri borçlarını tek panelden takip etmeye yarayan çok kullanıcılı web uygulaması.
 
@@ -16,18 +22,19 @@ Scripti kendi kullanımım için kullanırken bazı bölümlerinde düzenlemeler
 - WHOIS bilgilerini görüntüleme ve domain kontrolü.
 - Hosting paketleri, müşteri, sağlayıcı, başlangıç/bitiş tarihi ve ücret takibi.
 - Müşteri borç kayıtları ve toplam borç görünümü.
-- SMTP e-posta ve her kullanıcıya özel Telegram botu/sohbeti ile süre bildirimleri.
-- Yönetici tarafından alt kullanıcı oluşturma, bilgilerini düzenleme, üyeliği etkinleştirme/pasifleştirme ve silme.
-- Kullanıcı verilerinin hesap bazında ayrılması; yöneticinin alt kullanıcıların domain ve hosting kayıtlarını görüntüleyebilmesi.
-- Panel içi duyurular: tüm etkin alt kullanıcılara veya seçilen tek bir kullanıcıya bildirim gönderme.
-- Yönetici tarafından açılıp kapatılabilen teknik destek talepleri ve yanıtları.
-- Profil ve güvenlik sorusu yönetimi, parola hashleme, CSRF koruması ve hatalı giriş sınırlaması.
-- Mobil uyumlu görünüm ve saklanan açık/koyu tema tercihi.
-- Kayıtlı SMTP parolası, Telegram bot tokenı ve Chat ID’nin ayar ekranlarında maskelenmesi. Gizli alan boş bırakıldığında kayıtlı değer korunur.
+- SMTP e-posta **(düzeltildi)** ve her kullanıcıya özel **Telegram botu/sohbeti** ile süre bildirimleri.
+- Yönetici tarafından **alt kullanıcı oluşturma, bilgilerini düzenleme, üyeliği etkinleştirme/pasifleştirme ve silme.**
+- Kullanıcı verilerinin hesap bazında ayrılması; **yöneticinin alt kullanıcıların domain ve hosting kayıtlarını görüntüleyebilmesi.**
+- **Panel içi duyurular: tüm etkin alt kullanıcılara veya seçilen tek bir kullanıcıya bildirim gönderme.**
+- **Yönetici tarafından açılıp kapatılabilen teknik destek talepleri ve yanıtları.**
+- **Profil ve güvenlik sorusu yönetimi, parola hashleme, CSRF koruması ve hatalı giriş sınırlaması.**
+- **Mobil uyumlu görünüm ve saklanan açık/koyu tema tercihi.**
+- **Kayıtlı SMTP parolası, Telegram bot tokenı ve Chat ID’nin ayar ekranlarında maskelenmesi. Gizli alan boş bırakıldığında kayıtlı değer korunur. Son5 karekter görünür**
+- **PHP 7.0 üstü destekliyordu bunu php 8.2 ve üstü yaptım**
 
 ## Sistem gereksinimleri
 
-- PHP 8.2 veya üzeri.
+- **PHP 8.2 veya üzeri.** PHP7.0 dan yükseltildi
 - MySQL 8 veya InnoDB ve `utf8mb4` destekleyen uyumlu bir MariaDB sürümü.
 - PHP `PDO MySQL` eklentisi.
 - E-posta ve Telegram bağlantıları için PHP `cURL` ve `OpenSSL` eklentileri.
@@ -44,7 +51,7 @@ Hosting kontrol panelinden boş bir MySQL veritabanı ve yalnızca bu veritaban�
 
 ### 2. Kurulum SQL dosyasını içe aktarın
 
-phpMyAdmin’de yeni veritabanını seçin, **İçe Aktar** bölümünü açın, `Database/install-schema.sql` dosyasını seçip içe aktarın. Bu dosya yalnızca tablo yapısını içerir; canlı domain, kullanıcı veya e-posta ayarı verisi içermez.
+phpMyAdmin’de yeni veritabanını seçin, **İçe Aktar** bölümünü açın, `Database/install-schema.sql` **Sorun yaşarsanız hazır domaintakip.sql içeri aktarın bu sql için admin: Admin Şifre: Admin10203040 Gizli Soru: serce olarak girebilirsiniz.** iç dosyasını seçip içe aktarın. Bu dosya yalnızca tablo yapısını içerir; canlı domain, kullanıcı veya e-posta ayarı verisi içermez.
 
 ### 3. Veritabanı bağlantısını yapılandırın
 
@@ -87,7 +94,7 @@ Alt kullanıcıların destek talebi açabilmesi için yönetici panelindeki **Te
 ## Mevcut kurulumu güncelleme
 
 `Database/install-schema.sql` yalnızca **boş ve yeni** veritabanına yüklenmelidir. Mevcut veritabanına bu dosyayı yüklemeyin. Önce yedek alın; ardından phpMyAdmin’de `Domain/config/database.php` dosyasında tanımlı olan veritabanını seçip aşağıdaki migration dosyalarını sırayla içe aktarın:
-
+**NOT eğer domaintakip.sql yüklediyseniz alttaki dosyaları yüklemenize gerek yok**
 1. `Domain/migrations/accounts-and-tenant-isolation.sql`
 2. `Domain/migrations/telegram-notifications.sql` — eksik eski Telegram sütunlarını ekler.
 3. `Domain/migrations/telegram-per-user.sql`
