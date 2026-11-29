@@ -1,113 +1,121 @@
-# Gurbetseli Domain Takip / Domain & Hosting Tracker
+# Gurbetseli Domain Takip
 
-**Türkçe:** PHP 8.2+ ile hazırlanmış, çok kullanıcılı domain, hosting ve borç takip uygulaması. SMTP ve kullanıcıya özel Telegram uyarıları, yönetici duyuruları ve teknik destek alanı içerir.
+PHP 8.2 ve üzeri sürümler için hazırlanmış; domain, hosting ve müşteri borçlarını tek panelden takip etmeye yarayan çok kullanıcılı web uygulaması.
 
-**English:** A multi-user domain, hosting, and debt tracking application built for PHP 8.2+. Includes SMTP and per-user Telegram alerts, admin announcements, and a support center.
+## Önemli kaynak ve lisans bilgisi
 
-## Özellikler / Features
+Bu proje sıfırdan yazılmış değildir. Temel aldığı **BD Domain ve Hosting Takip Sistemi**, BatuhanCLSKN tarafından R10’da ücretsiz olarak paylaşılmıştır. Bu depodaki çalışma, söz konusu script üzerinde yapılan düzenleme ve geliştirmeleri içerir.
 
-### Türkçe
+Özgün paylaşımda lisans ve değiştirilmiş sürümü yeniden dağıtma koşulları açıkça belirtilmediğinden, bu depoya MIT veya başka bir genel kullanım lisansı eklenmemiştir. Ücretsiz indirme, tek başına yeniden dağıtım ya da başka bir lisans verme izni anlamına gelmez. Dağıtım koşulları için [BatuhanCLSKN’in R10 paylaşımını](https://www.r10.net/ucretsiz-scriptler/4541039-ucretsiz-gelismis-bd-domain-ve-hosting-takip-sistemi-v2-borc-takip-ve-hatirlatma-ozelligi.html) ve hak sahibinin şartlarını kontrol edin.
 
-- Domain bitiş tarihleri, durumları ve WHOIS bilgilerinin takibi.
-- Hosting paketleri, sağlayıcı, başlangıç/bitiş tarihi ve ücret takibi.
-- Müşteri borç kayıtları.
-- Süre uyarılarının SMTP e-postası veya kullanıcıya ait Telegram botu/sohbeti ile gönderilmesi.
-- Yönetici tarafından alt kullanıcı oluşturma, bilgilerini düzenleme, üyeliği açma/kapatma ve silme.
-- Her alt kullanıcının domain, hosting ve borç verisinin diğer hesaplardan ayrılması.
-- Panel içi duyurular: yönetici tüm etkin kullanıcılara veya tek bir üyeye duyuru gönderebilir.
-- Teknik destek talepleri ve yanıtları. Yönetici özelliği panelden açıp kapatabilir.
-- Kişisel profil ve güvenlik sorusu yönetimi; CSRF koruması, parola hashleme ve başarısız giriş sınırlaması.
-- Mobil uyumlu arayüz ve saklanan açık/koyu tema tercihi.
-- Kaydedilmiş SMTP parolası ile Telegram tokenı/Chat ID ekranda maskelenir. Gizli bilgi alanı boş bırakılırsa kayıtlı değer korunur.
+## Ana özellikler
 
-### English
+- Domain kaydı, bitiş tarihi, kalan süre ve durum takibi.
+- WHOIS bilgilerini görüntüleme ve domain kontrolü.
+- Hosting paketleri, müşteri, sağlayıcı, başlangıç/bitiş tarihi ve ücret takibi.
+- Müşteri borç kayıtları ve toplam borç görünümü.
+- SMTP e-posta ve her kullanıcıya özel Telegram botu/sohbeti ile süre bildirimleri.
+- Yönetici tarafından alt kullanıcı oluşturma, bilgilerini düzenleme, üyeliği etkinleştirme/pasifleştirme ve silme.
+- Kullanıcı verilerinin hesap bazında ayrılması; yöneticinin alt kullanıcıların domain ve hosting kayıtlarını görüntüleyebilmesi.
+- Panel içi duyurular: tüm etkin alt kullanıcılara veya seçilen tek bir kullanıcıya bildirim gönderme.
+- Yönetici tarafından açılıp kapatılabilen teknik destek talepleri ve yanıtları.
+- Profil ve güvenlik sorusu yönetimi, parola hashleme, CSRF koruması ve hatalı giriş sınırlaması.
+- Mobil uyumlu görünüm ve saklanan açık/koyu tema tercihi.
+- Kayıtlı SMTP parolası, Telegram bot tokenı ve Chat ID’nin ayar ekranlarında maskelenmesi. Gizli alan boş bırakıldığında kayıtlı değer korunur.
 
-- Track domain expiration dates, status, and WHOIS data.
-- Track hosting plans, providers, start/end dates, and prices.
-- Maintain customer debt records.
-- Send expiry alerts by SMTP email or each user's own Telegram bot/chat.
-- Admin controls for creating, editing, activating/deactivating, and deleting sub-users.
-- Isolated domain, hosting, and debt records for each account.
-- In-app announcements: admins can notify all active members or one selected member.
-- Support tickets and replies; the admin can enable or disable the support area.
-- Profile and security-question management, CSRF protection, password hashing, and failed-login throttling.
-- Responsive interface with a saved light/dark theme preference.
-- Saved SMTP passwords and Telegram tokens/chat IDs are masked in settings. Leaving a secret field empty keeps its saved value.
+## Sistem gereksinimleri
 
-## Requirements / Gereksinimler
+- PHP 8.2 veya üzeri.
+- MySQL 8 veya InnoDB ve `utf8mb4` destekleyen uyumlu bir MariaDB sürümü.
+- PHP `PDO MySQL` eklentisi.
+- E-posta ve Telegram bağlantıları için PHP `cURL` ve `OpenSSL` eklentileri.
+- PHP oturumlarının etkin olması.
+- `mbstring` önerilir; uygulamanın bazı metin işlemlerinde alternatif kullanım bulunur.
+- Apache kullanılıyorsa `.htaccess` desteği; Nginx için eşdeğer erişim kuralları.
+- Canlı kullanımda HTTPS.
 
-- PHP 8.2 or newer / PHP 8.2 veya üzeri.
-- MySQL-compatible database with InnoDB and `utf8mb4` support.
-- PHP extensions: PDO MySQL, cURL, OpenSSL, and Sessions. `mbstring` is recommended.
-- Apache hosting that permits `.htaccess`, or equivalent web-server rules.
-- HTTPS is strongly recommended for production.
+## Yeni kurulum
 
-## Fresh installation / Yeni kurulum
+### 1. Veritabanını oluşturun
 
-1. Create an empty MySQL database and a database user with privileges for that database.
-2. Select that database in phpMyAdmin, open **Import**, and import `Database/install-schema.sql`. This file contains the table structure only; it has no live domain records, user records, or mail settings.
-3. Copy `Domain/config/database.example.php` to `Domain/config/database.php`. Add the database host, database name, user, and password from your hosting control panel. `database.php` is intentionally excluded from Git.
-4. Upload the project files to the web root or a subfolder. The `Domain` folder is the application root; point the site to it or open its URL, for example `/domain/`.
-5. Run the one-time administrator creator from a terminal/SSH session at the project root:
+Hosting kontrol panelinden boş bir MySQL veritabanı ve yalnızca bu veritabanına erişebilen bir kullanıcı oluşturun.
 
-   ```sh
-   php Domain/install/create-admin.php
-   ```
+### 2. Kurulum SQL dosyasını içe aktarın
 
-   The script is CLI-only and refuses to run if any account already exists.
-6. Sign in at `Domain/admin/login.php`, then immediately change the initial password and replace the placeholder email from **Profilim**.
-7. Add SMTP settings in **Mail Ayarları** and/or configure a bot and chat in **Telegram Ayarları**. Configure the hosting scheduler to run both scripts daily:
+phpMyAdmin’de yeni veritabanını seçin, **İçe Aktar** bölümünü açın, `Database/install-schema.sql` dosyasını seçip içe aktarın. Bu dosya yalnızca tablo yapısını içerir; canlı domain, kullanıcı veya e-posta ayarı verisi içermez.
 
-   ```sh
-   php /absolute/path/to/Domain/cron/check-notifications.php
-   php /absolute/path/to/Domain/cron/check-hosting-notifications.php
-   ```
+### 3. Veritabanı bağlantısını yapılandırın
 
-8. Enable the support center in **Teknik Destek** if sub-users should be able to open tickets.
+`Domain/config/database.example.php` dosyasını `Domain/config/database.php` adıyla kopyalayın ve hosting sağlayıcınızın verdiği veritabanı sunucusu, adı, kullanıcı adı ve parolasını girin. Gerçek `database.php` dosyası gizli bilgiler içerdiği için GitHub’a eklenmez.
 
-### Initial owner credentials / İlk yönetici bilgileri
+### 4. Dosyaları yükleyin
 
-- Username / Kullanıcı adı: `Admin`
-- Password / Şifre: `Admin10203040`
-- Security question / Gizli soru: `En sevdiğiniz hayvan nedir?`
-- Security answer / Gizli cevap: `serce`
+Proje dosyalarını sitenizin ana dizinine veya bir alt klasöre yükleyin. Uygulamanın kök dizini `Domain` klasörüdür. Örneğin bu klasör `public_html/domain` altındaysa uygulama adresi `https://alanadiniz.com/domain/` olur.
 
-The installer stores the password and answer as hashes. Change the initial password and email immediately after the first sign-in. Do not reuse these initial credentials on an internet-facing production site.
+### 5. İlk yönetici hesabını oluşturun
 
-## Updating an existing installation / Mevcut kurulumu güncelleme
+SSH/terminal üzerinden proje ana dizininde şu komutu çalıştırın:
 
-Do **not** import `Database/install-schema.sql` into an existing database. It is only for a new, empty database. Back up the current database first, then select the exact database used by `Domain/config/database.php` in phpMyAdmin and run these migrations one by one:
+```sh
+php Domain/install/create-admin.php
+```
+
+Bu araç yalnızca komut satırından çalışır ve veritabanında zaten bir kullanıcı varsa yeni hesap oluşturmaz.
+
+**İlk giriş bilgileri:**
+
+- Kullanıcı adı: `Admin`
+- Şifre: `Admin10203040`
+- Gizli soru: `En sevdiğiniz hayvan nedir?`
+- Gizli soru cevabı: `serce`
+
+İlk girişinizden sonra şifreyi ve e-posta adresini **Profilim** sayfasından değiştirin. Şifre ve gizli soru cevabı veritabanına hash’lenerek kaydedilir.
+
+### 6. Bildirimleri ve zamanlanmış görevleri ayarlayın
+
+SMTP ayarlarını **Mail Ayarları** sayfasından, Telegram botu ve sohbet bilgisini **Telegram Ayarları** sayfasından girin. Süre kontrolünün her gün çalışması için hosting zamanlayıcısına aşağıdaki iki görevi ekleyin:
+
+```sh
+php /tam/yol/Domain/cron/check-notifications.php
+php /tam/yol/Domain/cron/check-hosting-notifications.php
+```
+
+Alt kullanıcıların destek talebi açabilmesi için yönetici panelindeki **Teknik Destek** sayfasından destek alanını etkinleştirin.
+
+## Mevcut kurulumu güncelleme
+
+`Database/install-schema.sql` yalnızca **boş ve yeni** veritabanına yüklenmelidir. Mevcut veritabanına bu dosyayı yüklemeyin. Önce yedek alın; ardından phpMyAdmin’de `Domain/config/database.php` dosyasında tanımlı olan veritabanını seçip aşağıdaki migration dosyalarını sırayla içe aktarın:
 
 1. `Domain/migrations/accounts-and-tenant-isolation.sql`
-2. `Domain/migrations/telegram-notifications.sql` (repeatable; adds legacy Telegram columns only if they are missing)
+2. `Domain/migrations/telegram-notifications.sql` — eksik eski Telegram sütunlarını ekler.
 3. `Domain/migrations/telegram-per-user.sql`
 4. `Domain/migrations/member-center.sql`
 
-Upload the updated application files after the migrations complete. Do not upload `Domain/config/database.php` over your server's configuration. The SQL backups in the project root and `Domain/migrations/Komple-1.sql` are intentionally excluded because historical exports may contain live records or credentials.
+Migration işlemleri tamamlandıktan sonra uygulama dosyalarını yükleyin. Sunucudaki `Domain/config/database.php` dosyasının üzerine yazmayın. Canlı veri veya gizli bilgi içerebilecek eski SQL yedekleri depoya eklenmez.
 
-### SQL import in phpMyAdmin / phpMyAdmin ile SQL yükleme
+## phpMyAdmin ile SQL yükleme
 
-**Fresh database:** Create/select an empty database → **Import** → choose `Database/install-schema.sql` → keep the default SQL format → **Import/Go**. Then configure `database.php` and run the CLI owner creator.
+**Yeni kurulum:** Boş veritabanını oluşturup seçin → **İçe Aktar** → `Database/install-schema.sql` dosyasını seçin → SQL biçimini koruyup **İçe aktar** düğmesine basın. Ardından bağlantı dosyasını yapılandırın ve ilk yönetici oluşturma komutunu çalıştırın.
 
-**Existing database:** Create a backup first → select the application's current database → use **Import** for each migration file in the order above, or open the SQL tab and paste one migration at a time. Do not import the full schema dump on an existing database, and do not run historical full backups as migrations.
+**Mevcut kurulum:** Önce veritabanı yedeği alın → uygulamanın kullandığı veritabanını seçin → yukarıdaki dört migration dosyasını sırayla içe aktarın. Tam veritabanı yedeğini veya yeni kurulum şemasını mevcut veritabanına yüklemeyin.
 
-## Account behavior / Hesap davranışı
+## Hesap ve bildirim davranışı
 
-- The owner creates and manages sub-users. Each sub-user can access only their own domain, hosting, debt, Telegram settings, announcements, and support tickets.
-- Deleting a sub-user permanently deletes that account's domain, hosting, and debt records as well as its Telegram settings and support conversation.
-- Announcements are shown in the user's panel and notification count. Support is available only while enabled by the owner.
-- Notification days are configured centrally in **Mail Ayarları**. Telegram delivery uses the settings belonging to the record owner.
+- Yönetici alt kullanıcıları yönetir; her alt kullanıcı kendi domain, hosting, borç, Telegram ayarı, duyuru ve destek kayıtlarına erişir.
+- Kullanıcı silindiğinde o kullanıcıya ait domain, hosting ve borç kayıtları ile Telegram ayarı ve destek görüşmesi de silinir.
+- Yönetici tüm etkin alt kullanıcılara veya yalnızca seçtiği kullanıcıya panel bildirimi gönderebilir.
+- Otomatik bildirim günleri merkezi ayardan belirlenir. Telegram gönderimi, ilgili kaydın sahibinin Telegram ayarını kullanır.
 
-## Customization / Özelleştirme
+## Özelleştirilebilir dosyalar
 
-- Main theme and responsive styles: `Domain/assets/css/style.css`.
-- Public site header/footer: `Domain/includes/site-header.php` and `Domain/includes/site-footer.php`.
-- Signed-in navigation: `Domain/admin/_admin-header.php`.
-- Front-end behavior and theme preference: `Domain/assets/js/`.
-- Domain/hosting pages and server logic: `Domain/admin/`, `Domain/api/`, `Domain/includes/`, and `Domain/cron/`.
+- Ana sayfa tasarımı ve mobil stiller: `Domain/assets/css/style.css`
+- Genel sayfa üstbilgisi ve altbilgisi: `Domain/includes/site-header.php`, `Domain/includes/site-footer.php`
+- Yönetim paneli menüsü: `Domain/admin/_admin-header.php`
+- Tema ve arayüz davranışları: `Domain/assets/js/`
+- Yönetim sayfaları ve işlevler: `Domain/admin/`, `Domain/api/`, `Domain/includes/`, `Domain/cron/`
 
-Before customizing, keep the database column names, ownership checks, URLs, and migration order intact unless all dependent code and existing data are updated together.
+Veritabanı sütunlarını, kullanıcı sahipliği kontrollerini, URL’leri ve entegrasyon adlarını değiştirmeden önce bunların bağlı olduğu kodu ve mevcut verileri birlikte değerlendirin.
 
-## License / Lisans
+## Üçüncü taraf kütüphane
 
-The application code is licensed under the MIT License; see [`LICENSE`](LICENSE). Bundled PHPMailer is a separate dependency under LGPL-2.1 with the GPL Cooperation Commitment. See [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and the upstream [PHPMailer license](https://github.com/PHPMailer/PHPMailer/blob/master/LICENSE). The MIT license does not change PHPMailer's license.
+E-posta gönderiminde kullanılan PHPMailer, kendi LGPL-2.1 lisansı ve GPL Cooperation Commitment koşullarına tabidir. Ayrıntılar için [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) dosyasına ve [PHPMailer lisansına](https://github.com/PHPMailer/PHPMailer/blob/master/LICENSE) bakın.
