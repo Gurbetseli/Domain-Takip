@@ -29,6 +29,7 @@ Scripti kendi kullanımım için kullanırken bazı bölümlerinde düzenlemeler
 - **Mobil uyumlu görünüm ve saklanan açık/koyu tema tercihi.**
 - **Kayıtlı SMTP parolası, Telegram bot tokenı ve Chat ID’nin ayar ekranlarında maskelenmesi. Gizli alan boş bırakıldığında kayıtlı değer korunur. Son5 karekter görünür**
 - **PHP 7.0 üstü destekliyordu bunu php 8.2 ve üstü yaptım**
+- **Gece / Gündüz Mod eklenmiştir**
 
 ## Sistem gereksinimleri
 
