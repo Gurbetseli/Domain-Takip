@@ -2,8 +2,6 @@
 <img width="1024" height="750" alt="domain2" src="https://github.com/user-attachments/assets/b61b8214-7b50-4fc0-a827-3ec99bdbee20" />
 
 
-Demo: [Domian Takip](https://tasarimlarim.site/domain/)
-
 # Domain Takip
 
 PHP 8.2 ve üzeri sürümler için hazırlanmış; domain, hosting ve müşteri borçlarını tek panelden takip etmeye yarayan çok kullanıcılı web uygulaması.
